@@ -11,7 +11,7 @@ interface HeroSectionProps {
 const FLOATING_CHIPS = [
   { label: 'MetaMask', sub: 'ETH', top: '6%', left: '4%', anim: 'ot-juggle-a', delay: '0s', dot: '#f6851b' },
   { label: 'Ledger', sub: 'Safe', top: '10%', right: '4%', anim: 'ot-juggle-b', delay: '-0.8s', dot: '#16213e' },
-  { label: 'Rabby', sub: 'BNB', bottom: '20%', left: '2%', anim: 'ot-float', delay: '-1.5s', dot: '#2e7cf6' },
+  { label: 'Rabby', sub: 'INK', bottom: '20%', left: '2%', anim: 'ot-float', delay: '-1.5s', dot: '#2e7cf6' },
   { label: 'Team Safe', sub: 'Multi-sig', bottom: '18%', right: '2%', anim: 'ot-float-slow', delay: '-0.4s', dot: '#1fb57a' },
   { label: 'Your agent', sub: 'Claude', top: '42%', right: '-1%', anim: 'ot-juggle-a', delay: '-1.2s', dot: '#f58a6a' },
 ];
