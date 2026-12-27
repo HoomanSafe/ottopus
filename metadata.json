@@ -1,0 +1,6 @@
+{
+  "name": "Ottopus",
+  "description": "Tell your agent what you want onchain. Ottopus finds the right wallet, selects the route, decodes the contract call, simulates it, and prepares a clear transaction review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

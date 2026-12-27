@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+:root {
+  --ot-page: #f7f2ea;
+  --ot-surface: #fffcf7;
+  --ot-surface-2: #f7f2ea;
+  --ot-surface-3: #efe8dd;
+  --ot-card: #ffffff;
+  --ot-border: #e3dbcf;
+  --ot-border-strong: #c4b9a8;
+
+  --ot-text: #16213e;
+  --ot-text-2: #4b556e;
+  --ot-text-3: #66708a;
+  --ot-text-4: #9aa2b8;
+
+  --ot-navy: #16213e;
+  --ot-navy-soft: #dde2f0;
+  --ot-cream: #fff0dc;
+
+  --ot-coral: #f58a6a;
+  --ot-coral-hover: #e8724f;
+  --ot-coral-shade: #e06a47;
+  --ot-coral-soft: #ffe6dc;
+  --ot-coral-text: #b3421f;
+  --ot-on-state: #16213e;
+
+  --ot-plan: #2e7cf6;
+  --ot-plan-bg: #e8f0ff;
+  --ot-plan-border: #9dbdf7;
+  --ot-plan-text: #1d4fb0;
+
+  --ot-ok: #1fb57a;
+  --ot-ok-bg: #e1f6ec;
+  --ot-ok-border: #88d5b0;
+  --ot-ok-text: #0e6642;
+
+  --ot-warn: #f5a524;
+  --ot-warn-bg: #fff3d6;
+  --ot-warn-border: #f0c36a;
+  --ot-warn-text: #7a4e00;
+
+  --ot-block: #e5484d;
+  --ot-block-bg: #fde8e8;
+  --ot-block-border: #f0a0a3;
+  --ot-block-text: #a0262a;
+
+  --ot-water-1: #f4f7fb;
+  --ot-water-2: #e7effa;
+  --ot-water-3: #d2e3f8;
+  --ot-bubble: rgba(46, 124, 246, 0.22);
+  --ot-caustic: rgba(46, 124, 246, 0.055);
+  --ot-sea-life: color-mix(in srgb, var(--ot-plan) 30%, transparent);
+  --ot-sea-life-warm: color-mix(in srgb, var(--ot-coral) 34%, transparent);
+  --ot-sea-gradient: linear-gradient(
+    180deg,
+    var(--ot-water-1) 0%,
+    color-mix(in srgb, var(--ot-plan) 8%, var(--ot-water-1)) 32%,
+    color-mix(in srgb, var(--ot-plan) 18%, var(--ot-water-2)) 72%,
+    color-mix(in srgb, var(--ot-plan) 30%, var(--ot-water-3)) 100%
+  );
+
+  --ot-font-display: "Quicksand", ui-rounded, system-ui, sans-serif;
+  --ot-font-ui: "Figtree", system-ui, sans-serif;
+  --ot-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ot-radius-sm: 8px;
+  --ot-radius-md: 14px;
+  --ot-radius-lg: 22px;
+  --ot-radius-pill: 999px;
+
+  --ot-shadow-card: 0 1px 2px rgba(22, 33, 62, 0.06), 0 8px 24px rgba(22, 33, 62, 0.06);
+  --ot-shadow-float: 0 14px 36px rgba(22, 33, 62, 0.12), 0 2px 6px rgba(22, 33, 62, 0.05);
+
+  --ot-dur-fast: 0.16s;
+  --ot-dur-base: 0.26s;
+  --ot-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ot-ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--ot-font-ui);
+    background-color: var(--ot-page);
+    color: var(--ot-text);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--ot-page);
+    color: var(--ot-text);
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.font-display {
+  font-family: var(--ot-font-display);
+}
+
+.font-ui {
+  font-family: var(--ot-font-ui);
+}
+
+.font-mono {
+  font-family: var(--ot-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ot-land-sea {
+  background: var(--ot-sea-gradient);
+}
+
+/* Rising bubbles */
+.ot-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ot-bubble);
+  pointer-events: none;
+  animation: ot-rise 7s ease-in infinite;
+}
+
+@keyframes ot-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.7);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-96px) scale(1.08);
+  }
+}
+
+/* Diagonal sunlit shafts */
+.ot-shaft {
+  position: absolute;
+  top: -12%;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--ot-caustic) 0%, transparent 78%);
+  transform-origin: top center;
+  animation: ot-sway 22s ease-in-out infinite;
+}
+
+@keyframes ot-sway {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: rotate(var(--ot-shaft-tilt, 12deg)) scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(calc(var(--ot-shaft-tilt, 12deg) + 2deg)) scaleY(1.05);
+  }
+}
+
+/* Swimming sea life silhouettes */
+.ot-sea-life {
+  position: absolute;
+  pointer-events: none;
+  color: var(--ot-sea-life);
+  opacity: var(--ot-sea-opacity, 0.8);
+  animation-name: ot-swim;
+  animation-duration: var(--ot-sea-dur, 58s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.ot-sea-life--warm {
+  color: var(--ot-sea-life-warm);
+}
+
+.ot-sea-life--jelly {
+  animation-name: ot-jelly-drift;
+  animation-duration: 9s;
+}
+
+@keyframes ot-swim {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    opacity: var(--ot-sea-opacity, 0.85);
+  }
+  50% {
+    transform: translate3d(
+      calc(var(--ot-sea-travel, 160px) * 0.5),
+      var(--ot-sea-lift, -10px),
+      0
+    );
+  }
+  88% {
+    opacity: var(--ot-sea-opacity, 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ot-sea-travel, 160px), 0, 0);
+  }
+}
+
+@keyframes ot-jelly-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 8px, 0);
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0);
+  }
+}
+
+/* Gentle floating cards / chips */
+.ot-float {
+  animation: ot-float 6s ease-in-out infinite;
+}
+
+.ot-float-slow {
+  animation: ot-float 7.4s ease-in-out infinite;
+}
+
+@keyframes ot-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--ot-tilt, -1deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(calc(var(--ot-tilt, -1deg) + 1.8deg));
+  }
+}
+
+/* Otto mascot animations */
+.otto-bob {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  animation: otto-bob 3.6s ease-in-out infinite;
+}
+
+@keyframes otto-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.otto-arm {
+  animation: otto-sway 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes otto-sway {
+  0% {
+    transform: rotate(-3.5deg);
+  }
+  100% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.otto-blink {
+  transform-box: view-box;
+  transform-origin: 100px 76px;
+  animation: otto-blink 5.2s ease-in-out infinite;
+}
+
+@keyframes otto-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+.otto-look {
+  animation: otto-look 6.5s ease-in-out infinite;
+}
+
+@keyframes otto-look {
+  0%,
+  30% {
+    transform: translate(0, 0);
+  }
+  42%,
+  62% {
+    transform: translate(3px, -1px);
+  }
+  74%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.badge-blink {
+  transform-box: view-box;
+  transform-origin: 50px 41px;
+  animation: badge-blink 5s ease-in-out infinite;
+}
+
+@keyframes badge-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.badge-look {
+  animation: badge-look 6s ease-in-out infinite;
+}
+
+@keyframes badge-look {
+  0%,
+  25% {
+    transform: translate(0, 0);
+  }
+  40%,
+  60% {
+    transform: translate(2px, -1px);
+  }
+  75%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Kelp gentle sway */
+.ot-kelp {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ot-kelp-sway 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes ot-kelp-sway {
+  0% {
+    transform: skewX(-2deg);
+  }
+  100% {
+    transform: skewX(2.5deg);
+  }
+}
+
+/* Subtle juggling cube/coin orbit */
+.ot-juggle-a {
+  animation: ot-juggle-a 3.2s ease-in-out infinite;
+}
+
+.ot-juggle-b {
+  animation: ot-juggle-b 3.6s ease-in-out infinite;
+}
+
+@keyframes ot-juggle-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(8px, -14px, 0) rotate(3deg);
+  }
+}
+
+@keyframes ot-juggle-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(-8px, -12px, 0) rotate(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-bubble,
+  .ot-shaft,
+  .ot-sea-life,
+  .ot-float,
+  .ot-float-slow,
+  .otto-bob,
+  .otto-arm,
+  .otto-blink,
+  .otto-look,
+  .badge-blink,
+  .badge-look,
+  .ot-kelp,
+  .ot-juggle-a,
+  .ot-juggle-b {
+    animation: none !important;
+  }
+}
